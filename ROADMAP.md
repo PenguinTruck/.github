@@ -1,6 +1,6 @@
 # PenguinTruck Roadmap & Milestones
 
-Guiding principle: **Swappable guest execution cores** (`Wine + ntfs3`, `Windows 7`, `Windows 10/11`, future `Windows 12`, and multi-OS GPU guests) with zero hard-coded guest kernel offsets, clean MIT-licensed core components, and strict GPL isolation (`nt-fs-disk`).
+Guiding principle: **Swappable guest execution cores** — starting with Windows (`Wine + ntfs3`, `Windows 7`, `Windows 10/11`, future `Windows 12`) and expanding toward **macOS (OSX)** and **Android** seamless desktop integration — with zero hard-coded guest kernel offsets, clean MIT-licensed core components, and strict GPL isolation (`nt-fs-disk`, `nt-seamless-ui`). Linux-on-Linux seamless VMs are an explicit non-goal (Docker / standard Linux containers already handle Linux isolation; only `penguin-vgpu`'s Linux container ICD is planned for GPU sharing).
 
 ---
 
@@ -75,7 +75,22 @@ Guiding principle: **Swappable guest execution cores** (`Wine + ntfs3`, `Windows
 
 ---
 
-## M5 — Releases & Distro Packaging 📋 (Future)
+## M5 — Cross-OS Seamless Expansion: macOS & Android 📋 (Planned)
+
+Extend PenguinTruck's seamless window, audio, clipboard, file-bridge, and `penguin-vgpu` architecture beyond Windows to **macOS** and **Android** (while keeping Linux workloads on native Docker/containers rather than building redundant Linux-on-Linux seamless VMs):
+
+- **macOS (OSX) Strong Compatibility**:
+  - **Linux kernel-level macOS/Darwin compatibility layer**: Track and integrate with emerging Linux kernel-level macOS/Darwin/Mach compatibility approaches to run macOS apps directly on the Linux kernel without full VM overhead where feasible.
+  - **macOS VM seamless fallback**: Seamless per-app window projection, shared clipboard/files, low-latency audio, and `penguin-vgpu` (`guests/macos/` MoltenVK / Metal → Vulkan RPC) acceleration for full macOS KVM guests.
+- **Android Dual-Mode Seamless Integration**:
+  - **Physical Phone Seamless Projection**: Project individual Android apps from a connected phone (USB / Wi-Fi) as native Linux desktop windows (per-app virtual display projection + shared clipboard, audio, IME, and file drag-and-drop).
+  - **Android VM / Container Seamless**: Seamless per-app windowing + `penguin-vgpu` Vulkan HAL/ICD (`guests/android/`) acceleration for local Android VMs/containers (Cuttlefish / Crosvm / KVM Android / Waydroid).
+- **Linux Workloads (Explicit Non-Goal for Seamless VM)**:
+  - No standalone Linux seamless VM orchestration — Docker and standard Linux containers are already sufficient (only optional `penguin-vgpu` container ICD in M3 for GPU sharing/partitioning).
+
+---
+
+## M6 — Releases & Distro Packaging 📋 (Future)
 
 - Versioned semantic releases (`v0.1.0`+) with prebuilt guest binaries (`nt-shm-agent.exe`, `nt-tsf*.dll`, `nt-vk-icd64.dll`, `nt-fs-agent.exe`) attached via GitHub Releases.
-- Distro packaging (`.deb`, Arch AUR `PKGBUILD`, Nix flake) with clean separation between MIT core packages and optional GPL `nt-fs-disk`.
+- Distro packaging (`.deb`, Arch AUR `PKGBUILD`, Nix flake) with clean separation between MIT core packages and optional GPL packages (`nt-fs-disk`, `nt-seamless-ui`).

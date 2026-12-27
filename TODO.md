@@ -29,7 +29,10 @@ Track actionable cross-repo work here. Keep single-repo bugs in their respective
 - [ ] **XDG Portal FileChooser + OpenURI (`nt-gatefs` + `nt-shm-agent`)**: Forward Windows open/save dialogs to Linux host portal and auto-whitelist selected paths in `nt-gatefs`.
 - [ ] **Headless minimal shell & RAM snapshot resume (`nt-seamless` + `nt-fs`)**: Fast 1–2 s warm boot path without full `explorer.exe` shell overhead.
 
-## P3 — Packaging & Distribution (M5)
+## P3 — Cross-OS Seamless & Packaging (M5 / M6)
 
-- [ ] **GitHub Releases pipeline**: Tag `v0.1.0` and publish signed cross-compiled Windows guest bundles (`nt-shm-agent`, `penguin-vgpu`, `nt-fs-agent`).
-- [ ] **Distro packages**: Debian/Ubuntu `.deb`, Arch AUR `PKGBUILD`, and Nix flake definitions.
+- [ ] **macOS (OSX) compatibility track (M5)**: Evaluate emerging Linux kernel-level macOS/Darwin compatibility layers alongside a macOS KVM seamless + `penguin-vgpu` (`guests/macos/`) fallback path.
+- [ ] **Android phone seamless projection (M5)**: Per-app virtual-display projection from a physical Android phone (USB / Wi-Fi) into native Linux desktop windows with clipboard/audio/file bridge.
+- [ ] **Android VM / container seamless (M5)**: Per-app seamless windows + `penguin-vgpu` Vulkan HAL/ICD (`guests/android/`) for local Android VMs/containers (no Linux seamless VM needed — Docker covers Linux).
+- [ ] **GitHub Releases pipeline (M6)**: Tag `v0.1.0` and publish signed cross-compiled Windows guest bundles (`nt-shm-agent`, `penguin-vgpu`, `nt-fs-agent`).
+- [ ] **Distro packages (M6)**: Debian/Ubuntu `.deb`, Arch AUR `PKGBUILD`, and Nix flake definitions.
