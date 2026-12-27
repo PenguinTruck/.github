@@ -2,7 +2,7 @@
 
 Guiding principle: **Swappable guest execution cores** — starting with Windows (`Wine + ntfs3`, `Windows 7`, `Windows 10/11`, future `Windows 12`) and expanding toward **macOS (OSX)** and **Android** seamless desktop integration — with zero hard-coded guest kernel offsets, clean MIT-licensed core components, and strict GPL isolation (`nt-fs-disk`, `nt-seamless-ui`). Linux-on-Linux seamless VMs are an explicit non-goal (Docker / standard Linux containers already handle Linux isolation; only `penguin-vgpu`'s Linux container ICD is planned for GPU sharing).
 
-Long-term north star: unify all compatibility layers under **EnTruck** and ship a **consumer-ready Linux distribution** built on an existing Linux base — with A/B atomic rollback protection, a clear app/Wine ecosystem, and a Bring-Your-Own-LLM local maintenance agent that automatically handles GPU drivers and hardware setup so everyday users can actually use Linux painlessly.
+Long-term north star: unify all compatibility layers under **EnTruck** and ship a **consumer-ready Linux distribution** built on an existing Linux base — with A/B atomic rollback protection, a clear app/Wine ecosystem, and a guarded A/B maintenance partition where users can plug in any external AI agent / LLM provider (`agy`, Claude Code, OpenCode, etc.) to safely automate GPU driver installation and system troubleshooting so everyday users can actually use Linux painlessly.
 
 ---
 
@@ -109,5 +109,5 @@ Turn Linux into a genuinely everyday-usable operating system for non-technical u
   - Clear, guided, low-friction software and Wine installation recipes/catalog so everyday users can install common Windows, Linux, macOS, and Android apps without wrestling with cryptic CLI steps.
 - **A/B Atomic Partitioning & Self-Healing Rollback**:
   - Built-in A/B system partitions (or atomic snapshot boot slots) so a broken kernel update or botched GPU driver install automatically/cleanly rolls back to the last known-good system state.
-- **BYO-LLM Hardware & Driver Maintenance Agent**:
-  - Users sign in with their own chosen LLM provider (cloud or local) to let a guarded system agent automatically detect hardware, install/configure GPU drivers (NVIDIA/AMD/Intel), resolve multimedia/peripheral quirks, and recover safely inside the A/B rollback safety net.
+- **Bring-Your-Own-Agent Maintenance Sandbox (External LLM / Coding Agents)**:
+  - Does **not** require hosting a local LLM on-device. Instead, the OS exposes a guarded staging/recovery A/B partition where users can connect whichever external agent or LLM provider they prefer (e.g., `agy`, Claude Code / `cc`, OpenCode, or any custom provider) to automatically install/fix GPU drivers (NVIDIA/AMD/Intel), codecs, and system issues — backed by guaranteed A/B rollback if anything goes wrong.

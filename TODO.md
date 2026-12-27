@@ -42,4 +42,4 @@ Track actionable cross-repo work here. Keep single-repo bugs in their respective
 - [ ] **EnTruck unified compatibility meta-layer**: Design the single painless installer/runtime unifying `nt-seamless` (Windows RealNT/Wine), macOS, and Android seamless modules on top of mainstream Linux distros.
 - [ ] **Curated Linux + Wine software ecosystem**: Build clear, beginner-friendly installation recipes and software catalog minimizing manual Wine/runtime tinkering.
 - [ ] **A/B atomic partition & rollback base**: Select/configure the base distro's A/B system slot architecture so failed driver or OS updates always recover cleanly.
-- [ ] **BYO-LLM driver & troubleshooting agent**: Build a guarded maintenance agent where users log into their preferred LLM provider to automate GPU driver installation and hardware setup safely behind A/B rollback.
+- [ ] **BYO-Agent maintenance partition & hooks**: Expose a guarded A/B staging/repair environment where users can connect any external agent/LLM tool (`agy`, Claude Code / `cc`, OpenCode, etc.) to automate GPU driver installation and system fixes safely behind A/B rollback (no on-device LLM hosting required).

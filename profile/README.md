@@ -32,6 +32,6 @@ Linux Host Desktop
 
 ## Planning & Cross-Repo Tracking
 
-- [ROADMAP.md](https://github.com/PenguinTruck/.github/blob/main/ROADMAP.md) — Organization milestones (`M0`–`M7`): Windows seamless, multi-guest `penguin-vgpu`, macOS & Android seamless, and the long-term **EnTruck** consumer Linux distribution (A/B rollback + curated Wine/app ecosystem + BYO-LLM driver agent)
+- [ROADMAP.md](https://github.com/PenguinTruck/.github/blob/main/ROADMAP.md) — Organization milestones (`M0`–`M7`): Windows seamless, multi-guest `penguin-vgpu`, macOS & Android seamless, and the long-term **EnTruck** consumer Linux distribution (A/B rollback + curated Wine/app ecosystem + BYO-Agent safe repair partition)
 - [TODO.md](https://github.com/PenguinTruck/.github/blob/main/TODO.md) — Active cross-repo backlog & known tech debt
 - [ABI-CONTRACTS.md](https://github.com/PenguinTruck/.github/blob/main/ABI-CONTRACTS.md) — Shared wire/IVSHMEM ABI boundaries across repositories
