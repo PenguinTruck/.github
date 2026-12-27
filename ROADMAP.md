@@ -2,6 +2,8 @@
 
 Guiding principle: **Swappable guest execution cores** — starting with Windows (`Wine + ntfs3`, `Windows 7`, `Windows 10/11`, future `Windows 12`) and expanding toward **macOS (OSX)** and **Android** seamless desktop integration — with zero hard-coded guest kernel offsets, clean MIT-licensed core components, and strict GPL isolation (`nt-fs-disk`, `nt-seamless-ui`). Linux-on-Linux seamless VMs are an explicit non-goal (Docker / standard Linux containers already handle Linux isolation; only `penguin-vgpu`'s Linux container ICD is planned for GPU sharing).
 
+Long-term north star: unify all compatibility layers under **EnTruck** and ship a **consumer-ready Linux distribution** built on an existing Linux base — with A/B atomic rollback protection, a clear app/Wine ecosystem, and a Bring-Your-Own-LLM local maintenance agent that automatically handles GPU drivers and hardware setup so everyday users can actually use Linux painlessly.
+
 ---
 
 ## M0 — Core Prototype & Storage Foundations ✅ (Done)
@@ -94,3 +96,18 @@ Extend PenguinTruck's seamless window, audio, clipboard, file-bridge, and `pengu
 
 - Versioned semantic releases (`v0.1.0`+) with prebuilt guest binaries (`nt-shm-agent.exe`, `nt-tsf*.dll`, `nt-vk-icd64.dll`, `nt-fs-agent.exe`) attached via GitHub Releases.
 - Distro packaging (`.deb`, Arch AUR `PKGBUILD`, Nix flake) with clean separation between MIT core packages and optional GPL packages (`nt-fs-disk`, `nt-seamless-ui`).
+
+---
+
+## M7 — EnTruck & Consumer-Ready Linux Distribution 📋 (Long-Term Vision)
+
+Turn Linux into a genuinely everyday-usable operating system for non-technical users, built on top of an existing mainstream Linux distribution base:
+
+- **EnTruck (Unified Seamless Compatibility Suite)**:
+  - Single painless umbrella layer pre-installed natively (and installable on existing distros) combining `nt-seamless` (Windows RealNT/Wine), macOS compatibility, and Android seamless integration under one coherent user experience.
+- **Curated Linux & Wine App Ecosystem**:
+  - Clear, guided, low-friction software and Wine installation recipes/catalog so everyday users can install common Windows, Linux, macOS, and Android apps without wrestling with cryptic CLI steps.
+- **A/B Atomic Partitioning & Self-Healing Rollback**:
+  - Built-in A/B system partitions (or atomic snapshot boot slots) so a broken kernel update or botched GPU driver install automatically/cleanly rolls back to the last known-good system state.
+- **BYO-LLM Hardware & Driver Maintenance Agent**:
+  - Users sign in with their own chosen LLM provider (cloud or local) to let a guarded system agent automatically detect hardware, install/configure GPU drivers (NVIDIA/AMD/Intel), resolve multimedia/peripheral quirks, and recover safely inside the A/B rollback safety net.

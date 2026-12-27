@@ -36,3 +36,10 @@ Track actionable cross-repo work here. Keep single-repo bugs in their respective
 - [ ] **Android VM / container seamless (M5)**: Per-app seamless windows + `penguin-vgpu` Vulkan HAL/ICD (`guests/android/`) for local Android VMs/containers (no Linux seamless VM needed — Docker covers Linux).
 - [ ] **GitHub Releases pipeline (M6)**: Tag `v0.1.0` and publish signed cross-compiled Windows guest bundles (`nt-shm-agent`, `penguin-vgpu`, `nt-fs-agent`).
 - [ ] **Distro packages (M6)**: Debian/Ubuntu `.deb`, Arch AUR `PKGBUILD`, and Nix flake definitions.
+
+## P4 — EnTruck & Consumer Linux Distribution (M7)
+
+- [ ] **EnTruck unified compatibility meta-layer**: Design the single painless installer/runtime unifying `nt-seamless` (Windows RealNT/Wine), macOS, and Android seamless modules on top of mainstream Linux distros.
+- [ ] **Curated Linux + Wine software ecosystem**: Build clear, beginner-friendly installation recipes and software catalog minimizing manual Wine/runtime tinkering.
+- [ ] **A/B atomic partition & rollback base**: Select/configure the base distro's A/B system slot architecture so failed driver or OS updates always recover cleanly.
+- [ ] **BYO-LLM driver & troubleshooting agent**: Build a guarded maintenance agent where users log into their preferred LLM provider to automate GPU driver installation and hardware setup safely behind A/B rollback.
