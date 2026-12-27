@@ -1,0 +1,33 @@
+# PenguinTruck Cross-Repo TODO
+
+Track actionable cross-repo work here. Keep single-repo bugs in their respective repository Issues.
+
+## P0 — Immediate Hygiene & Verification
+
+- [ ] **CI workflows across all 8 MIT repos**: Add `.github/workflows/ci.yml` to `penguin-vgpu`, `nt-rail`, `nt-shm-agent`, `nt-audio`, `nt-fs`, `nt-registry`, `nt-gatefs`, and `nt-seamless` (compile + `make test`, zero new warnings).
+- [ ] **Fix `penguin-vgpu` README stat**: Update `~85 vkCmd*` in `penguin-vgpu/README.md` to match the current codegen count (`129` batched `vkCmd*` commands).
+- [ ] **Fix minor legacy compiler warnings**:
+  - `nt-shm-agent/src/nt_agent.c`: fix `%d` vs `long int` format warning and `strncpy` truncation warning.
+  - `nt-gatefs/src/nt_gatefs.c`: fix `snprintf` truncation warning in `gate_readdir`.
+- [ ] **Sync `nt-seamless/ROADMAP.md`**: Point `nt-seamless/ROADMAP.md` to `PenguinTruck/.github/ROADMAP.md` so roadmap updates happen in one place.
+
+## P1 — Core Runtime Polish (M2)
+
+- [ ] **Audio underrun / micro-stutter audit (`nt-audio` + `nt-shm-agent`)**: Add live xrun & ring-fill min/max telemetry to `nt-audio-host --status`, verify JACK period vs `IAudioClient3` wakeup jitter under heavy disk/CPU load.
+- [ ] **Anti-cheat / zero-driver downgrade preset (`nt-seamless` + `nt-rail` + `nt-audio`)**: One-click profile in `lsw-ui` switching `--cursor-park none` and `--set-mic rdp-audin` cleanly per Bottle.
+- [ ] **Shared ABI header drift guard**: Add a lightweight check script (or shared protocol submodule/checksum check in CI) ensuring `shm_video.h` and `shm_audio.h` stay byte-identical across `nt-rail`, `nt-shm-agent`, and `nt-audio`.
+- [ ] **Unified workspace build script (`nt-seamless`)**: Provide `scripts/bootstrap-workspace.sh` to clone/update and build all sibling `PenguinTruck/*` repos in one command.
+- [ ] **Update `nt-fs` historical test scripts**: Consolidate the ad-hoc `nt-fs/tests/*.py` and `swap/tests/*.py` stress scripts into documented pytest/unittest targets alongside `mount/tests/test_mount.py`.
+
+## P2 — Feature Expansion (M3 / M4)
+
+- [ ] **`penguin-vgpu` Linux/Docker guest ICD (`guests/linux/`)**: Abstract transport layer (VSOCK + Unix socket) and implement Linux ICD `.so` + `vk_icd.json` so Docker containers can share the host GPU via `nt-vk-host`.
+- [ ] **`penguin-vgpu` per-client VRAM quota & queue pacing**: Enforce configurable per-VM/per-container VRAM limits and submit fairness in `host/nt_vk_host.c`.
+- [ ] **`penguin-vgpu` direct presentation path**: Explore presenting Vulkan swapchain images directly into `nt-rail` X11 windows via host `dma-buf` / DRI3 without guest WGC readback.
+- [ ] **XDG Portal FileChooser + OpenURI (`nt-gatefs` + `nt-shm-agent`)**: Forward Windows open/save dialogs to Linux host portal and auto-whitelist selected paths in `nt-gatefs`.
+- [ ] **Headless minimal shell & RAM snapshot resume (`nt-seamless` + `nt-fs`)**: Fast 1–2 s warm boot path without full `explorer.exe` shell overhead.
+
+## P3 — Packaging & Distribution (M5)
+
+- [ ] **GitHub Releases pipeline**: Tag `v0.1.0` and publish signed cross-compiled Windows guest bundles (`nt-shm-agent`, `penguin-vgpu`, `nt-fs-agent`).
+- [ ] **Distro packages**: Debian/Ubuntu `.deb`, Arch AUR `PKGBUILD`, and Nix flake definitions.

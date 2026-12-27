@@ -1,0 +1,81 @@
+# PenguinTruck Roadmap & Milestones
+
+Guiding principle: **Swappable guest execution cores** (`Wine + ntfs3`, `Windows 7`, `Windows 10/11`, future `Windows 12`, and multi-OS GPU guests) with zero hard-coded guest kernel offsets, clean MIT-licensed core components, and strict GPL isolation (`nt-fs-disk`).
+
+---
+
+## M0 — Core Prototype & Storage Foundations ✅ (Done)
+
+- **Layered qcow2 Bottles**: Read-only zstd base image + instant CoW layers, QGA, `vhost-vsock`, `ivshmem-plain` (128 MB).
+- **Transparent `C:\` Storage (`nt-fs` + `nt-fs-disk`)**:
+  - Live `AF_VSOCK` FUSE3 bridge (`nt-fs-host` + `nt-fs-agent.exe`) with `-T user|admin|system` ACL enforcement.
+  - 3D Branch-on-Lock (`nt_fs_branch.c`), suspend/resume conflict queue (`lsw queue`), SSD write auditor (`nt-fs-writes`), and Windows base-image swapper (`lsw swap`).
+  - Fast offline kernel `ntfs3` mounting via polkit + systemd (`lsw mount up/down/status`), with rootless `nt-fs-disk` fallback.
+- **Registry & Dual-Engine Orchestrator (`nt-registry` + `nt-seamless`)**:
+  - Pure-Python `regf` parser, `.reg` / Wine codec, bidirectional `RealNT ↔ Wine` registry sync.
+  - Zero-conversion `Wine over kernel ntfs3` surgical `drive_c` symlink layout + PyQt6 Bottle Manager (`lsw-ui`).
+- **Reverse Linux File Proxy (`nt-gatefs`)**: User-scoped FUSE proxy with interactive host permission prompts.
+
+---
+
+## M1 — Seamless Desktop, Audio & GPU MVP ✅ (Done)
+
+- **Seamless X11 + RAIL (`nt-rail` + `nt-shm-agent`)**:
+  - FreeRDP 3 RAIL control plane + zero-copy IVSHMEM WGC capture preserving premultiplied ARGB32 alpha (Win11 rounded corners, `PopupHost` shadows).
+  - In-memory Porter-Duff `SRC_OVER` compositing for owned layered overlays (e.g. WMP glass transport bars).
+  - Host-master Z-order synchronization (`_NET_CLIENT_LIST_STACKING` + `NT_SHM_MOUSE_RAISE`), deferred first-frame map, live-anchor drag handoff, double-click maximize fix.
+  - Bidirectional `MS-RDPECLIP` text/image/file copy-paste + X11 XDND v5 file drop.
+  - 3-mode cursor parking (`--cursor-park monitor|window|none`, default static `200x200` off-display virtual monitor).
+  - 64-bit & 32-bit TSF IME bridge (`nt-tsf64.dll` / `nt-tsf32.dll`).
+- **Low-Latency Audio (`nt-audio` + `nt-shm-agent`)**:
+  - Lock-free IVSHMEM audio ring + WASAPI `IAudioClient3` (~2.67 ms hardware period) + JACK / PipeWire / PulseAudio / ALSA host backends + adaptive drift-compensating cubic Hermite resampler + hot-switchable mic modes (`auto`, `shm-vcable`, `rdp-audin`, `off`).
+- **Paravirtualized Vulkan 1.3 (`penguin-vgpu`)**:
+  - `vk.xml`-driven RPC codegen (374 marshaled structs, 129 batched `vkCmd*`, 106 auto-RPC + 69 manual ops, 99 device extensions), `MEM_WRITE_WATCH` dirty-page tracking, running Vulkan, D3D11 (DXVK), and OpenGL (Mesa Zink) workloads on host NVIDIA/Intel/AMD GPUs.
+- **9-Repo Decoupling**: Published all 8 MIT repos + retained GPL-2.0 `nt-fs-disk` under `PenguinTruck`.
+
+---
+
+## M2 — Reliability, CI & Cross-Repo Hygiene 🔄 (Next)
+
+- **Shared ABI header sync & CI**: Add GitHub Actions build + unit-test workflows across all 8 MIT repos (Linux GCC + MinGW-w64 cross-compile + Python tests) and automated ABI header consistency checks between `nt-rail`, `nt-shm-agent`, and `nt-audio`.
+- **Packaging & single-command workspace bootstrap**: Top-level bootstrap script or `justfile`/`Makefile` in `nt-seamless` to clone, build, and verify sibling `PenguinTruck/*` repos.
+- **Audio glitch hardening**: Measure & tune JACK/PipeWire jitter buffering, xrun telemetry, and automatic watermark recovery under heavy CPU/VM load.
+- **RAIL / X11 edge cases**:
+  - Wayland-native compositor backend exploration (or XWayland edge-case audit).
+  - HiDPI / fractional scaling & multi-monitor layout synchronization.
+  - Anti-cheat compatibility preset in `lsw-ui` (one-click switch: `--cursor-park none`, `--set-mic rdp-audin`, disable optional hooks).
+
+---
+
+## M3 — Multi-Guest & Resource-Partitioned `penguin-vgpu` 📋 (Planned)
+
+- **Guest ICD expansion**:
+  - `guests/linux/`: Linux/Docker container Vulkan ICD over Unix domain socket / `AF_VSOCK` + shared `memfd`/`dma-buf`.
+  - `guests/android/`: Android (Waydroid / Cuttlefish / Crosvm) Vulkan HAL/ICD client.
+  - `guests/macos/`: MoltenVK / macOS guest client exploration.
+- **Multi-tenant vGPU resource governance (Host side)**:
+  - Per-guest VRAM quota accounting in `nt-vk-host` (`vkAllocateMemory` hard caps + eviction telemetry).
+  - Queue submit rate/time-slice pacing & Linux DRM cgroup (`drm.weight` / `drm.memory`) integration.
+  - Optional future Linux kernel module / DRM scheduler integration for hard GPU preemption beyond user-space API pacing.
+- **Zero-copy presentation**: Direct host `dma-buf` / X11 DRI3 / Vulkan swapchain presentation into `nt-rail` windows without CPU readback.
+
+---
+
+## M4 — Desktop Integration & XDG Portals 📋 (Planned)
+
+- **XDG Desktop Portal bridges**:
+  - `org.freedesktop.portal.FileChooser`: COM proxy for `CLSID_FileOpenDialog` / `CLSID_FileSaveDialog` that auto-whitelists selected Linux files in `nt-gatefs`.
+  - `org.freedesktop.portal.OpenURI`: Forward guest `http://`/`https://` links to Linux default browser.
+  - `org.freedesktop.portal.Notification`: Bridge Windows toast notifications to Linux desktop notifications.
+- **Input & privilege upgrades**:
+  - Optional Windows VHF (Virtual HID Framework) driver backend for UIPI/UAC/DirectInput support (with user-mode `SendInput` preserved for zero-driver/anti-cheat setups).
+- **Fast cold-start & headless shell**:
+  - Minimal replacement logon shell (avoiding full `explorer.exe` desktop overhead when running standalone apps).
+  - RAM snapshot warm-start integration with `nt-fs` suspend/resume queue.
+
+---
+
+## M5 — Releases & Distro Packaging 📋 (Future)
+
+- Versioned semantic releases (`v0.1.0`+) with prebuilt guest binaries (`nt-shm-agent.exe`, `nt-tsf*.dll`, `nt-vk-icd64.dll`, `nt-fs-agent.exe`) attached via GitHub Releases.
+- Distro packaging (`.deb`, Arch AUR `PKGBUILD`, Nix flake) with clean separation between MIT core packages and optional GPL `nt-fs-disk`.
