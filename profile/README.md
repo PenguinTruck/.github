@@ -6,7 +6,8 @@ Modular open-source infrastructure for seamless Linux + Windows desktop integrat
 
 | Repository | License | Layer | Summary |
 |---|---|---|---|
-| [**nt-seamless**](https://github.com/PenguinTruck/nt-seamless) | **GPL-3.0** *(temp, PyQt5 UI)* | Orchestrator & UI | Dual-engine Bottle orchestrator (`RealNT KVM` ↔ `Wine + ntfs3`), PyQt5 Bottle Manager (`lsw-ui`), and `nt-bottle` CLI. |
+| [**nt-seamless**](https://github.com/PenguinTruck/nt-seamless) | MIT | Orchestrator | Pure-Python dual-engine Bottle orchestrator (`RealNT KVM` ↔ `Wine + ntfs3`), backend, and `nt-bottle` CLI. |
+| [**nt-seamless-ui**](https://github.com/PenguinTruck/nt-seamless-ui) | **GPL-3.0** | Desktop UI | Optional PyQt5 scaffold desktop manager (`lsw-ui`), isolated due to `PyQt5` GPL-3.0 licensing. |
 | [**penguin-vgpu**](https://github.com/PenguinTruck/penguin-vgpu) | MIT | GPU Remoting | Paravirtualized Vulkan 1.3 remoting stack (`nt-vk-host` + guest ICD `nt-vk-icd64.dll` + `vk.xml` RPC codegen) without SR-IOV or vGPU licenses. |
 | [**nt-rail**](https://github.com/PenguinTruck/nt-rail) | MIT | Seamless Display | Linux X11 compositor + FreeRDP 3 RAIL client, IVSHMEM WGC blitter, Porter-Duff layered alpha compositing, clipboard/file transfer + XDND, Z-order sync, cursor parking, and `nt_balloon.py`. |
 | [**nt-shm-agent**](https://github.com/PenguinTruck/nt-shm-agent) | MIT | Windows Agent | Guest user-session agent (`nt-shm-agent.exe` + `nt-tsf64/32.dll`): per-window WGC capture, high-frequency input/cursor-park, WASAPI `IAudioClient3` loopback + mic, and TSF IME bridge. |
@@ -20,7 +21,7 @@ Modular open-source infrastructure for seamless Linux + Windows desktop integrat
 
 ```text
 Linux Host Desktop
-├── nt-seamless (Orchestrator + PyQt5 UI)
+├── nt-seamless (Orchestrator + CLI) ◄── nt-seamless-ui (Optional PyQt5 UI)
 ├── nt-rail (X11 Compositor + FreeRDP 3 RAIL + XDND/Clipboard) ◄── IVSHMEM (128 MB) ──► nt-shm-agent (WGC + Input + TSF IME)
 ├── nt-audio (JACK / PipeWire / Pulse / ALSA)                  ◄── IVSHMEM Ring ──────► nt-shm-agent (WASAPI IAudioClient3)
 ├── penguin-vgpu (nt-vk-host on RTX / Radeon / Intel)          ◄── AF_VSOCK RPC ──────► nt-vk-icd64.dll (DXVK / Zink / Vulkan)

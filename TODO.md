@@ -13,7 +13,7 @@ Track actionable cross-repo work here. Keep single-repo bugs in their respective
 
 ## P1 — Core Runtime Polish (M2)
 
-- [ ] **Replace `PyQt5` scaffold UI in `nt-seamless` and re-license back to MIT**: Migrate `lsw-ui` to `PySide6` (LGPL-3.0) or a new non-GPL frontend so `nt-seamless` can return from temporary GPL-3.0 to MIT.
+- [ ] **Next-gen desktop frontend (`nt-seamless-ui`)**: Replace the temporary PyQt5 scaffold UI with a dedicated non-GPL frontend (e.g., `PySide6` LGPL-3.0 / Tauri / GTK4) talking to `nt-seamless`'s MIT backend.
 
 - [ ] **Audio underrun / micro-stutter audit (`nt-audio` + `nt-shm-agent`)**: Add live xrun & ring-fill min/max telemetry to `nt-audio-host --status`, verify JACK period vs `IAudioClient3` wakeup jitter under heavy disk/CPU load.
 - [ ] **Anti-cheat / zero-driver downgrade preset (`nt-seamless` + `nt-rail` + `nt-audio`)**: One-click profile in `lsw-ui` switching `--cursor-park none` and `--set-mic rdp-audin` cleanly per Bottle.

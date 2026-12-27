@@ -31,7 +31,7 @@ Guiding principle: **Swappable guest execution cores** (`Wine + ntfs3`, `Windows
   - Lock-free IVSHMEM audio ring + WASAPI `IAudioClient3` (~2.67 ms hardware period) + JACK / PipeWire / PulseAudio / ALSA host backends + adaptive drift-compensating cubic Hermite resampler + hot-switchable mic modes (`auto`, `shm-vcable`, `rdp-audin`, `off`).
 - **Paravirtualized Vulkan 1.3 (`penguin-vgpu`)**:
   - `vk.xml`-driven RPC codegen (374 marshaled structs, 129 batched `vkCmd*`, 106 auto-RPC + 69 manual ops, 99 device extensions), `MEM_WRITE_WATCH` dirty-page tracking, running Vulkan, D3D11 (DXVK), and OpenGL (Mesa Zink) workloads on host NVIDIA/Intel/AMD GPUs.
-- **9-Repo Decoupling**: Published 7 MIT core repos + `nt-seamless` (temporarily GPL-3.0 while using the `PyQt5` scaffold UI) + retained GPL-2.0 `nt-fs-disk` under `PenguinTruck`.
+- **10-Repo Decoupling**: Published 8 MIT core repos (`nt-seamless`, `penguin-vgpu`, `nt-rail`, `nt-shm-agent`, `nt-audio`, `nt-fs`, `nt-registry`, `nt-gatefs`) + 2 cleanly isolated GPL repos (`nt-seamless-ui` GPL-3.0 for PyQt5, `nt-fs-disk` GPL-2.0 for `libntfs-3g`).
 
 ---
 
