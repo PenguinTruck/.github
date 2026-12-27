@@ -13,7 +13,7 @@ Guiding principle: **Swappable guest execution cores** (`Wine + ntfs3`, `Windows
   - Fast offline kernel `ntfs3` mounting via polkit + systemd (`lsw mount up/down/status`), with rootless `nt-fs-disk` fallback.
 - **Registry & Dual-Engine Orchestrator (`nt-registry` + `nt-seamless`)**:
   - Pure-Python `regf` parser, `.reg` / Wine codec, bidirectional `RealNT ↔ Wine` registry sync.
-  - Zero-conversion `Wine over kernel ntfs3` surgical `drive_c` symlink layout + PyQt6 Bottle Manager (`lsw-ui`).
+  - Zero-conversion `Wine over kernel ntfs3` surgical `drive_c` symlink layout + PyQt5 Bottle Manager (`lsw-ui`).
 - **Reverse Linux File Proxy (`nt-gatefs`)**: User-scoped FUSE proxy with interactive host permission prompts.
 
 ---
@@ -31,7 +31,7 @@ Guiding principle: **Swappable guest execution cores** (`Wine + ntfs3`, `Windows
   - Lock-free IVSHMEM audio ring + WASAPI `IAudioClient3` (~2.67 ms hardware period) + JACK / PipeWire / PulseAudio / ALSA host backends + adaptive drift-compensating cubic Hermite resampler + hot-switchable mic modes (`auto`, `shm-vcable`, `rdp-audin`, `off`).
 - **Paravirtualized Vulkan 1.3 (`penguin-vgpu`)**:
   - `vk.xml`-driven RPC codegen (374 marshaled structs, 129 batched `vkCmd*`, 106 auto-RPC + 69 manual ops, 99 device extensions), `MEM_WRITE_WATCH` dirty-page tracking, running Vulkan, D3D11 (DXVK), and OpenGL (Mesa Zink) workloads on host NVIDIA/Intel/AMD GPUs.
-- **9-Repo Decoupling**: Published all 8 MIT repos + retained GPL-2.0 `nt-fs-disk` under `PenguinTruck`.
+- **9-Repo Decoupling**: Published 7 MIT core repos + `nt-seamless` (temporarily GPL-3.0 while using the `PyQt5` scaffold UI) + retained GPL-2.0 `nt-fs-disk` under `PenguinTruck`.
 
 ---
 

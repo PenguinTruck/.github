@@ -4,7 +4,7 @@ Track actionable cross-repo work here. Keep single-repo bugs in their respective
 
 ## P0 — Immediate Hygiene & Verification
 
-- [ ] **CI workflows across all 8 MIT repos**: Add `.github/workflows/ci.yml` to `penguin-vgpu`, `nt-rail`, `nt-shm-agent`, `nt-audio`, `nt-fs`, `nt-registry`, `nt-gatefs`, and `nt-seamless` (compile + `make test`, zero new warnings).
+- [ ] **CI workflows across all core repos**: Add `.github/workflows/ci.yml` to `penguin-vgpu`, `nt-rail`, `nt-shm-agent`, `nt-audio`, `nt-fs`, `nt-registry`, `nt-gatefs`, and `nt-seamless` (compile + `make test`, zero new warnings).
 - [ ] **Fix `penguin-vgpu` README stat**: Update `~85 vkCmd*` in `penguin-vgpu/README.md` to match the current codegen count (`129` batched `vkCmd*` commands).
 - [ ] **Fix minor legacy compiler warnings**:
   - `nt-shm-agent/src/nt_agent.c`: fix `%d` vs `long int` format warning and `strncpy` truncation warning.
@@ -12,6 +12,8 @@ Track actionable cross-repo work here. Keep single-repo bugs in their respective
 - [ ] **Sync `nt-seamless/ROADMAP.md`**: Point `nt-seamless/ROADMAP.md` to `PenguinTruck/.github/ROADMAP.md` so roadmap updates happen in one place.
 
 ## P1 — Core Runtime Polish (M2)
+
+- [ ] **Replace `PyQt5` scaffold UI in `nt-seamless` and re-license back to MIT**: Migrate `lsw-ui` to `PySide6` (LGPL-3.0) or a new non-GPL frontend so `nt-seamless` can return from temporary GPL-3.0 to MIT.
 
 - [ ] **Audio underrun / micro-stutter audit (`nt-audio` + `nt-shm-agent`)**: Add live xrun & ring-fill min/max telemetry to `nt-audio-host --status`, verify JACK period vs `IAudioClient3` wakeup jitter under heavy disk/CPU load.
 - [ ] **Anti-cheat / zero-driver downgrade preset (`nt-seamless` + `nt-rail` + `nt-audio`)**: One-click profile in `lsw-ui` switching `--cursor-park none` and `--set-mic rdp-audin` cleanly per Bottle.
