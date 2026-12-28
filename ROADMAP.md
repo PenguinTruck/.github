@@ -39,13 +39,16 @@ Long-term north star: unify all compatibility layers under **EnTruck** and ship 
 
 ## M2 — Reliability, CI & Cross-Repo Hygiene 🔄 (Next)
 
+- **`nt-audio` Next Up (v1.x → v2)**:
+  - **v1.x Polish** (✅ `SCHED_FIFO` RT + explicit `pkexec` RT auth + selectable latency profiles done): upgrade `audio_dsp.c` to **8-tap Windowed Sinc** resampler + Auto-mode **Adaptive Headroom** + semi-dedicated P-core VM `vcpupin` integration.
+  - **v2 (`nt-hda`)**: Word-Clock-locked out-of-process virtual Intel HDA (`hdaudio.sys`, zero custom driver, anti-cheat safe) with a **14+1 Dynamic Multi-Pin Slot Pool** exposing stable per-app PipeWire nodes (`win-<AppName>`) for KDE Volume, OBS capture, and `qpwgraph` routing — see [`nt-audio/DESIGN_V2.md`](https://github.com/PenguinTruck/nt-audio/blob/main/DESIGN_V2.md).
 - **Shared ABI header sync & CI**: Add GitHub Actions build + unit-test workflows across all 8 MIT repos (Linux GCC + MinGW-w64 cross-compile + Python tests) and automated ABI header consistency checks between `nt-rail`, `nt-shm-agent`, and `nt-audio`.
 - **Packaging & single-command workspace bootstrap**: Top-level bootstrap script or `justfile`/`Makefile` in `nt-seamless` to clone, build, and verify sibling `PenguinTruck/*` repos.
-- **Audio glitch hardening**: Measure & tune JACK/PipeWire jitter buffering, xrun telemetry, and automatic watermark recovery under heavy CPU/VM load.
 - **RAIL / X11 edge cases & transport hardening**:
+  - ✅ **RDP-over-VSOCK tunnel**: `AF_VSOCK:3389` ↔ Guest `127.0.0.1:3389` (`nt-vsock-rdp.exe`) + selectable RAIL/TCP transport in `lsw-ui`.
+  - ✅ **Embedded RAIL widgets & Windows → Linux Default Browser**: Native `XReparentWindow` embedding in `nt-rail` + DISM XML merge & 1-click wizard for Win11 24H2 UCPD.
   - Wayland-native compositor plugins via [**penguin-providers**](https://github.com/PenguinTruck/penguin-providers) (`kwin-wayland`, `hyprland`, `gnome-mutter`, `sway-wlroots`, `niri` — community PR-friendly).
   - HiDPI / fractional scaling & multi-monitor layout synchronization.
-  - **RDP-over-VSOCK / IVSHMEM tunnel**: Tunnel RDP RAIL over `AF_VSOCK`/IVSHMEM to Guest `127.0.0.1:3389` (zero `TermService` DLL injection, zero `virbr0`/IP dependency, supports `--no-net` Bottles).
   - **4-tier graceful degradation per Bottle**: `Wine + ntfs3` → `RealNT Seamless` (default) → `RealNT Seamless (Reduced-Hook: --cursor-park none, --set-mic rdp-audin)` → `RealNT Console Fullscreen` (`SM_REMOTESESSION=0`, non-RDP IVSHMEM console capture for strict games that block RDP sessions).
 
 ---
@@ -68,7 +71,7 @@ Long-term north star: unify all compatibility layers under **EnTruck** and ship 
 
 - **XDG Desktop Portal bridges**:
   - `org.freedesktop.portal.FileChooser`: COM proxy for `CLSID_FileOpenDialog` / `CLSID_FileSaveDialog` that auto-whitelists selected Linux files in `nt-gatefs`.
-  - `org.freedesktop.portal.OpenURI`: Forward guest `http://`/`https://` links to Linux default browser.
+  - ✅ `org.freedesktop.portal.OpenURI` / Default Browser: Forward guest `http://`/`https://`/`mailto:` links to Linux default browser via `AF_VSOCK:5680` + DISM merge + embedded RAIL wizard.
   - `org.freedesktop.portal.Notification`: Bridge Windows toast notifications to Linux desktop notifications.
 - **Input & privilege upgrades**:
   - Optional Windows VHF (Virtual HID Framework) driver backend for UIPI/UAC/DirectInput support (with user-mode `SendInput` preserved for zero-driver/anti-cheat setups).
