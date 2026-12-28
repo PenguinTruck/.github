@@ -43,7 +43,7 @@ Long-term north star: unify all compatibility layers under **EnTruck** and ship 
 - **Packaging & single-command workspace bootstrap**: Top-level bootstrap script or `justfile`/`Makefile` in `nt-seamless` to clone, build, and verify sibling `PenguinTruck/*` repos.
 - **Audio glitch hardening**: Measure & tune JACK/PipeWire jitter buffering, xrun telemetry, and automatic watermark recovery under heavy CPU/VM load.
 - **RAIL / X11 edge cases & transport hardening**:
-  - Wayland-native compositor backend exploration (or XWayland edge-case audit).
+  - Wayland-native compositor plugins via [**penguin-providers**](https://github.com/PenguinTruck/penguin-providers) (`kwin-wayland`, `hyprland`, `gnome-mutter`, `sway-wlroots`, `niri` — community PR-friendly).
   - HiDPI / fractional scaling & multi-monitor layout synchronization.
   - **RDP-over-VSOCK / IVSHMEM tunnel**: Tunnel RDP RAIL over `AF_VSOCK`/IVSHMEM to Guest `127.0.0.1:3389` (zero `TermService` DLL injection, zero `virbr0`/IP dependency, supports `--no-net` Bottles).
   - **4-tier graceful degradation per Bottle**: `Wine + ntfs3` → `RealNT Seamless` (default) → `RealNT Seamless (Reduced-Hook: --cursor-park none, --set-mic rdp-audin)` → `RealNT Console Fullscreen` (`SM_REMOTESESSION=0`, non-RDP IVSHMEM console capture for strict games that block RDP sessions).

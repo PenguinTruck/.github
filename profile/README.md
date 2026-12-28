@@ -16,6 +16,7 @@ Modular open-source infrastructure for seamless Linux + Windows desktop integrat
 | [**nt-fs-disk**](https://github.com/PenguinTruck/nt-fs-disk) | **GPL-2.0** | Offline NTFS | Optional rootless offline NTFS-on-qcow2 server (links `libntfs-3g`, isolated in its own GPL-2.0-or-later repository). |
 | [**nt-registry**](https://github.com/PenguinTruck/nt-registry) | MIT | Registry | Pure-Python Windows Registry (`regf`) hive reader, `.reg`/Wine codec, and bidirectional `RealNT ↔ Wine` registry sync (`nt-reg`). |
 | [**nt-gatefs**](https://github.com/PenguinTruck/nt-gatefs) | MIT | Storage (`Z:\`) | Permission-gated Linux → Windows reverse FUSE filesystem proxy (`nt-gatefs`) with interactive host access confirmation. |
+| [**penguin-providers**](https://github.com/PenguinTruck/penguin-providers) | MIT | Linux Ecosystem | Pluggable Linux desktop, Wayland compositor, dialog, and distro adapters (KDE/GTK sidebar places ready; Wayland compositor PRs welcome). |
 
 ## Architecture Overview
 

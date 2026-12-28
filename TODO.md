@@ -24,6 +24,8 @@ Track actionable cross-repo work here. Keep single-repo bugs in their respective
 
 ## P2 — Feature Expansion (M3 / M4)
 
+- [ ] **Wayland compositor adapters (`penguin-providers/compositors/`)**: Implement first Wayland compositor plugin (`kwin-wayland` / `hyprland` / `gnome-mutter` / `sway`) against the `penguin-providers` contract so `nt-rail` stays compositor-agnostic.
+
 - [ ] **`penguin-vgpu` Linux/Docker guest ICD (`guests/linux/`)**: Abstract transport layer (VSOCK + Unix socket) and implement Linux ICD `.so` + `vk_icd.json` so Docker containers can share the host GPU via `nt-vk-host`.
 - [ ] **`penguin-vgpu` per-client VRAM quota & queue pacing**: Enforce configurable per-VM/per-container VRAM limits and submit fairness in `host/nt_vk_host.c`.
 - [ ] **`penguin-vgpu` direct presentation path**: Explore presenting Vulkan swapchain images directly into `nt-rail` X11 windows via host `dma-buf` / DRI3 without guest WGC readback.
