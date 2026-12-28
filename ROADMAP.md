@@ -42,10 +42,11 @@ Long-term north star: unify all compatibility layers under **EnTruck** and ship 
 - **Shared ABI header sync & CI**: Add GitHub Actions build + unit-test workflows across all 8 MIT repos (Linux GCC + MinGW-w64 cross-compile + Python tests) and automated ABI header consistency checks between `nt-rail`, `nt-shm-agent`, and `nt-audio`.
 - **Packaging & single-command workspace bootstrap**: Top-level bootstrap script or `justfile`/`Makefile` in `nt-seamless` to clone, build, and verify sibling `PenguinTruck/*` repos.
 - **Audio glitch hardening**: Measure & tune JACK/PipeWire jitter buffering, xrun telemetry, and automatic watermark recovery under heavy CPU/VM load.
-- **RAIL / X11 edge cases**:
+- **RAIL / X11 edge cases & transport hardening**:
   - Wayland-native compositor backend exploration (or XWayland edge-case audit).
   - HiDPI / fractional scaling & multi-monitor layout synchronization.
-  - Anti-cheat compatibility preset in `lsw-ui` (one-click switch: `--cursor-park none`, `--set-mic rdp-audin`, disable optional hooks).
+  - **RDP-over-VSOCK / IVSHMEM tunnel**: Tunnel RDP RAIL over `AF_VSOCK`/IVSHMEM to Guest `127.0.0.1:3389` (zero `TermService` DLL injection, zero `virbr0`/IP dependency, supports `--no-net` Bottles).
+  - **4-tier graceful degradation per Bottle**: `Wine + ntfs3` → `RealNT Seamless` (default) → `RealNT Seamless (Reduced-Hook: --cursor-park none, --set-mic rdp-audin)` → `RealNT Console Fullscreen` (`SM_REMOTESESSION=0`, non-RDP IVSHMEM console capture for strict games that block RDP sessions).
 
 ---
 
